@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Алматы · Қалалық өтініштер</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Мазмұнға өту</a>
+  <header class="masthead">
+    <div class="shell header-layout">
+      <a href="#submit" class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Алматы <small>Қалалық өтініштер</small></span>
+      </a>
+      <nav aria-label="Негізгі мәзір">
+        <a href="#submit" data-page="submit" aria-current="page">Өтініш беру</a>
+        <a href="#result" data-page="result">Нәтиже</a>
+        <a href="#operator" data-page="operator">Оператор панелі</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="main" tabindex="-1">
+    <section id="submit" class="page" aria-labelledby="submit-title">
+      <div class="page-heading">
+        <h1 id="submit-title" tabindex="-1">Қала мәселесін хабарлаңыз</h1>
+        <p>Аудан мен мекенжайды көрсетіп, мәселені қысқаша сипаттаңыз.</p>
+      </div>
+      <div class="resident-grid">
+        <form id="appeal-form" class="panel form-panel">
+          <div class="section-heading">
+            <h2>Жаңа өтініш</h2>
+            <button type="button" class="text-button" id="example">Үлгіні толтыру</button>
+          </div>
+          <div class="fields">
+            <label>Аудан
+              <select name="district" required>
+                <option value="">Ауданды таңдаңыз</option>
+                <option>Алатау</option><option>Алмалы</option><option>Әуезов</option>
+                <option>Бостандық</option><option>Жетісу</option><option>Медеу</option>
+                <option>Наурызбай</option><option>Түрксіб</option>
+              </select>
+            </label>
+            <label>Мекенжай
+              <input name="address" placeholder="Көше, үй нөмірі немесе бағдар" required maxlength="140">
+            </label>
+            <label class="full">Мәселенің сипаттамасы
+              <textarea name="description" rows="4" maxlength="1000" required placeholder="Қандай мәселе бар? Қай жерден байқадыңыз?" aria-describedby="description-help"></textarea>
+              <span class="hint" id="description-help">Қазақша немесе орысша жазыңыз.</span>
+            </label>
+            <div class="full">
+              <label for="photo">Фотосурет <span class="hint">(міндетті емес)</span></label>
+              <div class="photo-control">
+                <input id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help">
+                <label class="photo-action" for="photo">Файл таңдау</label>
+                <span id="photo-name" class="hint" aria-live="polite">Файл таңдалмады</span>
+              </div>
+              <p class="hint photo-help" id="photo-help">JPG, PNG немесе WebP. 5 МБ-қа дейін.</p>
+            </div>
+          </div>
+          <p id="form-error" class="notice" role="alert" hidden></p>
+          <button type="submit" class="button">Талдауға жіберу</button>
+        </form>
+        <aside class="guidance" aria-labelledby="guidance-title">
+          <h2 id="guidance-title">Өтінішке не жазған дұрыс?</h2>
+          <dl class="guide-list">
+            <div><dt>Мәселе</dt><dd>Жолдағы шұңқыр, қоқыс, жарық, су немесе жылу мәселесін көрсетіңіз.</dd></div>
+            <div><dt>Нақты орын</dt><dd>Үй нөмірі белгісіз болса, аялдама не қиылыс сияқты бағдар жазыңыз.</dd></div>
+            <div><dt>Жеке деректер</dt><dd>Аты-жөніңізді, телефон нөміріңізді немесе құжат деректерін қоспаңыз.</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="result" class="page" aria-labelledby="result-title" hidden>
+      <div class="page-heading">
+        <h1 id="result-title" tabindex="-1">Талдау нәтижесі</h1>
+        <p>Өтініштің санатын, басымдығын және келесі қадамын қараңыз.</p>
+      </div>
+      <div id="result-content" aria-live="polite"></div>
+    </section>
+
+    <section id="operator" class="page" aria-labelledby="operator-title" hidden>
+      <div class="page-heading dashboard-heading">
+        <div>
+          <h1 id="operator-title" tabindex="-1">Оператор панелі</h1>
+          <p>Алматы аудандары бойынша өтініштерді бақылау.</p>
+        </div>
+        <label class="filter">Аудан
+          <select id="district-filter">
+            <option value="">Барлық аудан</option>
+            <option>Алатау</option><option>Алмалы</option><option>Әуезов</option>
+            <option>Бостандық</option><option>Жетісу</option><option>Медеу</option>
+            <option>Наурызбай</option><option>Түрксіб</option>
+          </select>
+        </label>
+      </div>
+      <div id="dashboard-content" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>Smart City <span class="footer-divider"></span> Макет · Деректер жасанды</span>
+    <details>
+      <summary>Макет күйлері</summary>
+      <div class="state-links">
+        <a href="#result/empty">Бос нәтиже</a>
+        <a href="#result/loading">Жүктелу</a>
+        <a href="#result/error">Қате</a>
+        <a href="#result/review">Қолмен тексеру</a>
+      </div>
+    </details>
+  </footer>
+
+  <template id="result-template">
+    <div class="resident-grid result-grid">
+      <article class="panel result-panel">
+        <div class="section-heading">
+          <h2>Өтініш <span data-id></span></h2><span class="chip" data-status></span>
+        </div>
+        <dl class="result-fields">
+          <div><dt>Санат</dt><dd data-category></dd></div>
+          <div><dt>Басымдық</dt><dd data-priority></dd></div>
+          <div><dt>Ұсынылған қызмет</dt><dd data-service></dd></div>
+        </dl>
+        <div class="notice" data-next-box><strong>Келесі қадам</strong><p data-next></p></div>
+        <a href="#submit" class="button secondary" data-new-appeal>Жаңа өтініш беру</a>
+      </article>
+      <aside class="guidance">
+        <h2>Өтініш деректері</h2>
+        <dl class="guide-list">
+          <div><dt>Мекенжай</dt><dd data-address></dd></div>
+          <div><dt>Сипаттама</dt><dd data-description></dd></div>
+          <div data-photo-row hidden><dt>Фотосурет</dt><dd data-photo></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </template>
+
+  <template id="dashboard-template">
+    <dl class="stats">
+      <div><dt>Барлық өтініш</dt><dd data-stat="total"></dd></div>
+      <div><dt>Жаңа</dt><dd data-stat="new"></dd></div>
+      <div><dt>Қаралуда</dt><dd data-stat="active"></dd></div>
+      <div><dt>Орындалды</dt><dd data-stat="resolved"></dd></div>
+    </dl>
+    <div class="analytics">
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <h2 id="chart-title">Санаттар бойынша</h2>
+        <ul class="bar-chart"></ul>
+      </section>
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <div class="map-heading"><h2 id="map-title">Аудандар картасы</h2><p class="hint">Шартты сызба</p></div>
+        <div class="district-map" aria-label="Аудан бойынша сүзу"></div>
+      </section>
+    </div>
+    <section class="panel table-panel" aria-labelledby="table-title">
+      <div class="section-heading"><h2 id="table-title">Соңғы өтініштер</h2><span class="hint" data-count></span></div>
+      <table role="table" aria-labelledby="table-title">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Өтініш</th><th role="columnheader" scope="col">Аудан</th><th role="columnheader" scope="col">Санат</th><th role="columnheader" scope="col">Басымдық</th><th role="columnheader" scope="col">Мәртебе</th></tr></thead>
+        <tbody role="rowgroup"></tbody>
+      </table>
+      <p class="table-empty" hidden>Бұл аудан бойынша өтініш жоқ. Басқа ауданды таңдаңыз.</p>
+    </section>
+  </template>
+</body>
+</html>

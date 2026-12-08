@@ -1,0 +1,63 @@
+.track-hint { margin-block: 9px 14px; }
+#result-code { margin-block: 6px 3px; font-weight: 700; }
+.confidence, .photo-note { margin-top: 11px; }
+.lookup-panel { margin-top: 24px; max-width: 670px; padding: 20px 26px; }
+.lookup-fields { display: flex; align-items: end; gap: 10px; margin-top: 11px; }
+.lookup-fields label { flex: 1; }
+.lookup-panel .notice { margin: 14px 0 0; }
+.consent { display: flex; gap: 9px; align-items: start; margin-top: 10px; font-weight: 400; }
+.consent input { width: 18px; height: 18px; min-height: 0; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--accent); }
+.category-chart { height: 164px; margin-top: 4px; }
+.chart-panel h3 { margin: 10px 0 8px; font-size: 14px; }
+.status-progress { display: flex; overflow: hidden; background: var(--paper); min-height: 7px; border-radius: 4px; }
+.status-progress > span + span { border-left: 1px solid white; }
+.status-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 11px; margin: 7px 0 0; padding: 0; font-size: 11px; color: var(--muted); }
+.district-map { min-height: 202px; }
+.appeal-link { text-underline-offset: 3px; background: none; color: var(--accent); border: 0; text-decoration: underline; cursor: pointer; padding: 3px 0; font-weight: 700; font-size: inherit; }
+.edit-dialog { width: min(570px, 100% - 32px); max-height: 88vh; padding: 22px; color: var(--ink); }
+.edit-dialog::backdrop { background: rgb(24 43 61 / 40%); }
+.edit-dialog .notice { margin: 14px 0 0; }
+#edit-loading { margin-top: 12px; }
+button:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 640px) {
+  .lookup-panel { padding: 17px; }
+  .lookup-fields { display: grid; }
+  .lookup-fields .button { width: 100%; }
+  .district-map { min-height: 169px; }
+  .appeal-link { min-height: 32px; }
+}
+.page-controls { display: flex; justify-content: flex-end; gap: 20px; border-top: 1px solid var(--line); padding: 8px 20px; }
+.page-controls button:disabled { cursor: default; text-decoration: none; }
+.field-hints { display: flex !important; justify-content: space-between; gap: 12px; }
+#photo-preview { display: block; object-fit: contain; max-width: 100%; width: 120px; height: 82px; margin-top: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.priority-reason { margin-bottom: 12px; }
+.receipt-actions { display: flex; flex-wrap: wrap; gap: 4px 15px; }
+.history-title { margin: 17px 0 2px; font-size: 15px; }
+.history { list-style: none; padding: 3px 0 3px 15px; margin: 6px 0 0; border-left: 2px solid var(--line); max-height: 218px; overflow-y: auto; }
+.history li + li { margin-top: 9px; }
+.history strong, .history time, .history .hint { display: block; font-size: 12px; }
+.history time { margin-top: 2px; color: var(--muted); }
+.operator-history { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+#operator-login input { margin: 5px 0 14px; }
+.queue-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 11px 14px; border-block: 1px solid var(--line); padding: 14px 0; }
+.queue-search { grid-column: span 2; }
+.queue-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; grid-column: 1 / -1; }
+.queue-actions .text-button { text-align: left; }
+.dashboard-status { min-height: 1.55em; margin: 7px 0 4px; }
+#operator .stats { grid-template-columns: repeat(5, 1fr); }
+.stats button { background: transparent; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit; letter-spacing: inherit; }
+.stats button[aria-pressed=true], .stats button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.appeal-date { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.skip:not(:focus-visible) { clip-path: inset(50%); }
+@media (max-width: 740px) {
+  .queue-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .queue-actions { justify-content: space-between; }
+}
+@media (max-width: 640px) {
+  #operator .stats { grid-template-columns: 1fr 1fr; }
+  #operator .stats div:not(:first-child) { border-top: 1px solid var(--line); }
+  #operator .stats div:nth-child(even) { border-left: 0; }
+  #operator .stats div:nth-child(odd):not(:first-child) { border-left: 1px solid var(--line); }
+  #operator .stats div:first-child { grid-column: 1 / -1; }
+  .receipt-actions button, .queue-actions button { min-height: 44px; }
+}

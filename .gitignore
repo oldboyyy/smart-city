@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+var/
+.DS_Store
+.playwright-mcp/
+smart-city.bundle
