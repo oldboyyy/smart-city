@@ -2,17 +2,11 @@ services:
   - type: web
     name: smartcity-almaty
     runtime: python
-    plan: 0.5c-512mb
+    plan: free
     buildCommand: python -m pip install -r requirements.txt
     startCommand: python -m uvicorn app:app --host 0.0.0.0 --port "$PORT" --workers 1 --no-proxy-headers --no-access-log
     healthCheckPath: /healthz
-    disk:
-      name: smartcity-sqlite
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
-      - key: SMARTCITY_DB_PATH
-        value: /var/data/appeals.sqlite3
       - key: SMARTCITY_OPERATOR_TOKEN
         generateValue: true
       - key: OPENBLAS_NUM_THREADS
